@@ -12,6 +12,10 @@
    <preferences>
       <validate_boot_init_only>true</validate_boot_init_only>
       <generate_code_modified_registers_only>false</generate_code_modified_registers_only>
+      <custom_copyright>
+         <text></text>
+         <enabled>true</enabled>
+      </custom_copyright>
       <update_include_paths>true</update_include_paths>
       <enable_parallel_routing>true</enable_parallel_routing>
       <generate_registers_defines>false</generate_registers_defines>
@@ -259,13 +263,13 @@
                   <clock_output id="EMIOS1_CLK.outFreq" value="120 MHz" locked="false" accuracy=""/>
                   <clock_output id="ERM0_CLK.outFreq" value="60 MHz" locked="false" accuracy=""/>
                   <clock_output id="FIRCOUT.outFreq" value="48 MHz" locked="false" accuracy=""/>
-                  <clock_output id="FLEXCAN0_CLK.outFreq" value="24 MHz" locked="false" accuracy=""/>
-                  <clock_output id="FLEXCAN1_CLK.outFreq" value="24 MHz" locked="false" accuracy=""/>
-                  <clock_output id="FLEXCAN2_CLK.outFreq" value="24 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCAN0_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCAN1_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCAN2_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
                   <clock_output id="FLEXCAN3_CLK.outFreq" value="24 MHz" locked="false" accuracy=""/>
                   <clock_output id="FLEXCAN4_CLK.outFreq" value="24 MHz" locked="false" accuracy=""/>
                   <clock_output id="FLEXCAN5_CLK.outFreq" value="24 MHz" locked="false" accuracy=""/>
-                  <clock_output id="FLEXCANA_CLK.outFreq" value="24 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCANA_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
                   <clock_output id="FLEXCANB_CLK.outFreq" value="24 MHz" locked="false" accuracy=""/>
                   <clock_output id="FLEXIO0_CLK.outFreq" value="120 MHz" locked="false" accuracy=""/>
                   <clock_output id="FXOSCOUT.outFreq" value="16 MHz" locked="false" accuracy=""/>
@@ -328,7 +332,7 @@
                   <setting id="MC_CGM_MUX_6.sel" value="N/A" locked="false"/>
                   <setting id="MC_CGM_MUX_6_DE0" value="Enabled" locked="false"/>
                   <setting id="MC_CGM_MUX_6_DIV0.scale" value="2" locked="true"/>
-                  <setting id="MODULE_CLOCKS.MC_CGM_AUX3_DIV0.scale" value="2" locked="true"/>
+                  <setting id="MODULE_CLOCKS.MC_CGM_AUX3_DIV0.scale" value="1" locked="true"/>
                   <setting id="MODULE_CLOCKS.MC_CGM_AUX4_DIV0.scale" value="2" locked="true"/>
                   <setting id="PHI0.scale" value="2" locked="true"/>
                   <setting id="PHI1.scale" value="5" locked="true"/>
@@ -441,9 +445,54 @@
                   <data type="Version">1.0.0</data>
                </feature>
             </dependency>
-            <dependency resourceType="Tool" resourceId="Clocks" description="The Clocks tool is required by the Peripherals tool, but it is disabled." problem_level="2" source="Peripherals">
+            <dependency resourceType="SWComponent" resourceId="platform.driver.Can_43_FLEXCAN" description="Can_43_FLEXCAN is not found in the toolchain/IDE project. The project will not compile!" problem_level="2" source="Peripherals">
                <feature name="enabled" evaluation="equal">
-                  <data>true</data>
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.Can_43_FLEXCAN" description="An unsupported version of the Can_43_FLEXCAN in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. The project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">0.1.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.CanIf" description="CanIf is not found in the toolchain/IDE project. The project will not compile!" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.CanIf" description="An unsupported version of the CanIf in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. The project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.ecum" description="EcuM is not found in the toolchain/IDE project. The project will not compile!" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.ecum" description="An unsupported version of the EcuM in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. The project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.uart" description="Uart is not found in the toolchain/IDE project. The project will not compile!" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.uart" description="An unsupported version of the Uart in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. The project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.gpt" description="Gpt is not found in the toolchain/IDE project. The project will not compile!" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.gpt" description="An unsupported version of the Gpt in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. The project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
                </feature>
             </dependency>
          </dependencies>
@@ -455,8 +504,18 @@
             <file path="generate/include/CDD_Mcl_Cfg.h" update_enabled="true"/>
             <file path="generate/include/CDD_Mcl_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/CDD_Mcl_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/CDD_Uart_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/CDD_Uart_Defines.h" update_enabled="true"/>
+            <file path="generate/include/CDD_Uart_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Cache_Ip_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Cache_Ip_Cfg_DeviceRegisters.h" update_enabled="true"/>
+            <file path="generate/include/CanIf_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/CanIf_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Can_43_FLEXCAN_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Can_43_FLEXCAN_Externals.h" update_enabled="true"/>
+            <file path="generate/include/Can_43_FLEXCAN_Ipw_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Can_43_FLEXCAN_Ipw_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Can_43_FLEXCAN_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Clock_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Clock_Ip_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Clock_Ip_PBcfg.h" update_enabled="true"/>
@@ -467,14 +526,28 @@
             <file path="generate/include/Dma_Ip_Cfg_DeviceRegistersV3.h" update_enabled="true"/>
             <file path="generate/include/Dma_Ip_Cfg_Devices.h" update_enabled="true"/>
             <file path="generate/include/Dma_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/EcuM_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Emios_Gpt_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Emios_Gpt_Ip_Cfg_Defines.h" update_enabled="true"/>
+            <file path="generate/include/Emios_Gpt_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Emios_Mcl_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Emios_Mcl_Ip_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Emios_Mcl_Ip_Cfg_DeviceRegisters.h" update_enabled="true"/>
             <file path="generate/include/Emios_Mcl_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/FlexCAN_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/FlexCAN_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/FlexCAN_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Flexio_Mcl_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Flexio_Mcl_Ip_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Flexio_Mcl_Ip_Cfg_DeviceRegisters.h" update_enabled="true"/>
             <file path="generate/include/Flexio_Mcl_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Flexio_Uart_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Flexio_Uart_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/Flexio_Uart_Ip_Defines.h" update_enabled="true"/>
+            <file path="generate/include/Flexio_Uart_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Gpt_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Gpt_Ipw_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Gpt_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Igf_Port_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Igf_Port_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/IntCtrl_Ip_Cfg.h" update_enabled="true"/>
@@ -486,6 +559,9 @@
             <file path="generate/include/Lcu_Ip_Features.h" update_enabled="true"/>
             <file path="generate/include/Lcu_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Lcu_Ip_Regs.h" update_enabled="true"/>
+            <file path="generate/include/Lpuart_Uart_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Lpuart_Uart_Ip_Defines.h" update_enabled="true"/>
+            <file path="generate/include/Lpuart_Uart_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Mcu_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Mcu_Ipw_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Mcu_PBcfg.h" update_enabled="true"/>
@@ -493,6 +569,9 @@
             <file path="generate/include/Mpu_M7_Ip_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/OsIf_ArchCfg.h" update_enabled="true"/>
             <file path="generate/include/OsIf_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Pit_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Pit_Ip_Cfg_Defines.h" update_enabled="true"/>
+            <file path="generate/include/Pit_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Platform_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Platform_CfgDefines.h" update_enabled="true"/>
             <file path="generate/include/Platform_Ipw_Cfg.h" update_enabled="true"/>
@@ -504,10 +583,16 @@
             <file path="generate/include/Ram_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Ram_Ip_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Ram_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Rtc_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Rtc_Ip_Cfg_Defines.h" update_enabled="true"/>
+            <file path="generate/include/Rtc_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Siul2_Dio_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Siul2_Port_Ip_Defines.h" update_enabled="true"/>
             <file path="generate/include/Siul2_Port_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Soc_Ips.h" update_enabled="true"/>
+            <file path="generate/include/Stm_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Stm_Ip_Cfg_Defines.h" update_enabled="true"/>
+            <file path="generate/include/Stm_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/System_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/System_Ip_CfgDefines.h" update_enabled="true"/>
             <file path="generate/include/Trgmux_Ip_Cfg.h" update_enabled="true"/>
@@ -515,24 +600,39 @@
             <file path="generate/include/Trgmux_Ip_Cfg_DeviceRegisters.h" update_enabled="true"/>
             <file path="generate/include/Trgmux_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Tspc_Port_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Uart_Ipw_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Uart_Ipw_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/modules.h" update_enabled="true"/>
             <file path="generate/src/CDD_Mcl_Cfg.c" update_enabled="true"/>
             <file path="generate/src/CDD_Mcl_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/CDD_Uart_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/CanIf_Cfg.c" update_enabled="true"/>
+            <file path="generate/src/CanIf_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Can_43_FLEXCAN_Ipw_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Can_43_FLEXCAN_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Clock_Ip_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Clock_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Dio_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Dma_Ip_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Dma_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Emios_Gpt_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Emios_Mcl_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/FlexCAN_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Flexio_Mcl_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Flexio_Uart_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Gpt_Cfg.c" update_enabled="true"/>
+            <file path="generate/src/Gpt_Ipw_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Gpt_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Igf_Port_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/IntCtrl_Ip_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Lcu_Ip_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Lcu_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Lpuart_Uart_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Mcu_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Mcu_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Mpu_M7_Ip_Cfg.c" update_enabled="true"/>
             <file path="generate/src/OsIf_Cfg.c" update_enabled="true"/>
+            <file path="generate/src/Pit_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Platform_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Platform_Ipw_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Port_Cfg.c" update_enabled="true"/>
@@ -541,10 +641,13 @@
             <file path="generate/src/Power_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Ram_Ip_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Ram_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Rtc_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Siul2_Port_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Stm_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Trgmux_Ip_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Trgmux_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Tspc_Port_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Uart_Ipw_PBcfg.c" update_enabled="true"/>
          </generated_project_files>
          <peripherals_profile>
             <processor_version>0.0.0</processor_version>
@@ -598,11 +701,11 @@
                      </config_set>
                   </instance>
                   <instance name="Mcu" uuid="0e145bfb-9513-4c0a-867e-e8540ec3e709" type="Mcu" type_id="Mcu" mode="autosar" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
-                     <config_set name="Mcu" quick_selection="autosar_default">
+                     <config_set name="Mcu">
                         <setting name="Name" value="Mcu"/>
                         <struct name="ConfigTimeSupport">
                            <setting name="POST_BUILD_VARIANT_USED" value="false"/>
-                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-POST-BUILD"/>
+                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-PRE-COMPILE"/>
                         </struct>
                         <struct name="McuGeneralConfiguration">
                            <setting name="Name" value="McuGeneralConfiguration"/>
@@ -956,6 +1059,18 @@
                                        <setting name="Name" value="McuClockReferencePoint_0"/>
                                        <setting name="McuClockFrequencySelect" value="CORE_CLK"/>
                                     </struct>
+                                    <struct name="1">
+                                       <setting name="Name" value="Flexcan0"/>
+                                       <setting name="McuClockFrequencySelect" value="FIRC_CLK"/>
+                                    </struct>
+                                    <struct name="2">
+                                       <setting name="Name" value="LPUART_2"/>
+                                       <setting name="McuClockFrequencySelect" value="AIPS_SLOW_CLK"/>
+                                    </struct>
+                                    <struct name="3">
+                                       <setting name="Name" value="pit0"/>
+                                       <setting name="McuClockFrequencySelect" value="AIPS_SLOW_CLK"/>
+                                    </struct>
                                  </array>
                               </struct>
                            </array>
@@ -1240,7 +1355,7 @@
                                           <setting name="Name" value="McuPeripheral_40"/>
                                           <setting name="McuPeripheralName" value="FlexCAN_0"/>
                                           <setting name="McuModeEntrySlot" value="PRTN1_COFB2_REQ65"/>
-                                          <setting name="McuPeripheralClockEnable" value="false"/>
+                                          <setting name="McuPeripheralClockEnable" value="true"/>
                                        </struct>
                                        <struct name="41">
                                           <setting name="Name" value="McuPeripheral_41"/>
@@ -1318,7 +1433,7 @@
                                           <setting name="Name" value="McuPeripheral_53"/>
                                           <setting name="McuPeripheralName" value="LPUART_6"/>
                                           <setting name="McuModeEntrySlot" value="PRTN1_COFB2_REQ80"/>
-                                          <setting name="McuPeripheralClockEnable" value="false"/>
+                                          <setting name="McuPeripheralClockEnable" value="true"/>
                                        </struct>
                                        <struct name="54">
                                           <setting name="Name" value="McuPeripheral_54"/>
@@ -1348,7 +1463,7 @@
                                           <setting name="Name" value="McuPeripheral_58"/>
                                           <setting name="McuPeripheralName" value="LPSPI_1"/>
                                           <setting name="McuModeEntrySlot" value="PRTN1_COFB2_REQ87"/>
-                                          <setting name="McuPeripheralClockEnable" value="false"/>
+                                          <setting name="McuPeripheralClockEnable" value="true"/>
                                        </struct>
                                        <struct name="59">
                                           <setting name="Name" value="McuPeripheral_59"/>
@@ -1449,7 +1564,7 @@
                         <setting name="Name" value="Port"/>
                         <struct name="ConfigTimeSupport">
                            <setting name="POST_BUILD_VARIANT_USED" value="false"/>
-                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-POST-BUILD"/>
+                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-PRE-COMPILE"/>
                         </struct>
                         <struct name="PortGeneral">
                            <setting name="Name" value="PortGeneral"/>
@@ -2076,11 +2191,11 @@
                      </config_set>
                   </instance>
                   <instance name="Mcl" uuid="08882e8d-f640-4d51-9453-2bcf012c0c05" type="Mcl" type_id="Mcl" mode="autosar" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
-                     <config_set name="Mcl" quick_selection="mcl_default">
+                     <config_set name="Mcl">
                         <setting name="Name" value="Mcl"/>
                         <struct name="ConfigTimeSupport">
                            <setting name="POST_BUILD_VARIANT_USED" value="false"/>
-                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-POST-BUILD"/>
+                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-PRE-COMPILE"/>
                         </struct>
                         <struct name="MclGeneral">
                            <setting name="Name" value="MclGeneral"/>
@@ -2368,7 +2483,7 @@
                      </config_set>
                   </instance>
                   <instance name="Platform" uuid="3fd55a1e-ffad-4c69-ae69-6a74bc78d23f" type="Platform" type_id="Platform" mode="autosar" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
-                     <config_set name="Platform" quick_selection="PlatformDefault">
+                     <config_set name="Platform">
                         <setting name="Name" value="Platform"/>
                         <struct name="ConfigTimeSupport">
                            <setting name="POST_BUILD_VARIANT_USED" value="false"/>
@@ -2409,11 +2524,46 @@
                            <array name="IntmGenericSettings"/>
                            <array name="IntmChannel"/>
                         </struct>
-                        <array name="IntCtrlConfig"/>
+                        <array name="IntCtrlConfig">
+                           <struct name="0">
+                              <setting name="Name" value="IntCtrlConfig_0"/>
+                              <array name="PlatformIsrConfig">
+                                 <struct name="0">
+                                    <setting name="Name" value="PlatformIsrConfig_0"/>
+                                    <setting name="IsrName" value="FlexCAN0_0_IRQn"/>
+                                    <setting name="IsrEnabled" value="true"/>
+                                    <setting name="IsrPriority" value="0"/>
+                                    <setting name="IsrHandler" value="CAN0_ORED_IRQHandler"/>
+                                 </struct>
+                                 <struct name="1">
+                                    <setting name="Name" value="PlatformIsrConfig_1"/>
+                                    <setting name="IsrName" value="FlexCAN0_1_IRQn"/>
+                                    <setting name="IsrEnabled" value="true"/>
+                                    <setting name="IsrPriority" value="0"/>
+                                    <setting name="IsrHandler" value="CAN0_ORED_0_31_MB_IRQHandler"/>
+                                 </struct>
+                                 <struct name="2">
+                                    <setting name="Name" value="PlatformIsrConfig_2"/>
+                                    <setting name="IsrName" value="FlexCAN0_2_IRQn"/>
+                                    <setting name="IsrEnabled" value="true"/>
+                                    <setting name="IsrPriority" value="0"/>
+                                    <setting name="IsrHandler" value="CAN0_ORED_32_63_MB_IRQHandler"/>
+                                 </struct>
+                                 <struct name="3">
+                                    <setting name="Name" value="PlatformIsrConfig_3"/>
+                                    <setting name="IsrName" value="PIT0_IRQn"/>
+                                    <setting name="IsrEnabled" value="true"/>
+                                    <setting name="IsrPriority" value="0"/>
+                                    <setting name="IsrHandler" value="PIT_0_ISR"/>
+                                 </struct>
+                              </array>
+                              <array name="PlatformNvicEcucPartitionRef"/>
+                           </struct>
+                        </array>
                      </config_set>
                   </instance>
                   <instance name="Dio" uuid="e37a540b-41bf-4c84-b4ae-bc0feffa2f56" type="Dio" type_id="Dio" mode="autosar" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
-                     <config_set name="Dio" quick_selection="DioDefault">
+                     <config_set name="Dio">
                         <setting name="Name" value="Dio"/>
                         <struct name="ConfigTimeSupport">
                            <setting name="POST_BUILD_VARIANT_USED" value="false"/>
@@ -3664,6 +3814,413 @@
                            <setting name="Name" value="CanIfDispatchCfg"/>
                            <array name="CanIfDispatchUserCtrlBusOffName"/>
                            <setting name="CanIfDispatchUserCtrlBusOffUL" value="CDD"/>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="EcuM" uuid="d24fdc33-5348-426a-b2ee-6d785c24bc95" type="EcuM" type_id="EcuM" mode="general" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="EcuM">
+                        <setting name="Name" value="EcuM"/>
+                        <struct name="ConfigTimeSupport">
+                           <setting name="POST_BUILD_VARIANT_USED" value="false"/>
+                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-POST-BUILD"/>
+                        </struct>
+                        <struct name="EcuMConfiguration">
+                           <setting name="Name" value="EcuMConfiguration"/>
+                           <struct name="EcuMCommonConfiguration">
+                              <setting name="Name" value="EcuMCommonConfiguration"/>
+                              <array name="EcuMSleepMode">
+                                 <struct name="0">
+                                    <setting name="Name" value="EcuMSleepMode_0"/>
+                                    <setting name="EcuMSleepModeId" value="0"/>
+                                    <setting name="EcuMSleepModeSuspend" value="false"/>
+                                    <setting name="EcuMSleepModeMcuModeRef" value="/Mcu/Mcu/McuModuleConfiguration/McuModeSettingConf_0"/>
+                                    <array name="EcuMWakeupSourceMask">
+                                       <setting name="0" value="/EcuM/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource_0"/>
+                                    </array>
+                                 </struct>
+                              </array>
+                              <array name="EcuMWakeupSource">
+                                 <struct name="0">
+                                    <setting name="Name" value="EcuMWakeupSource_0"/>
+                                    <array name="EcuMCheckWakeupTimeout"/>
+                                    <array name="EcuMValidationTimeout"/>
+                                    <setting name="EcuMWakeupSourceId" value="0"/>
+                                    <setting name="EcuMWakeupSourcePolling" value="false"/>
+                                    <array name="EcuMResetReasonRef"/>
+                                 </struct>
+                              </array>
+                           </struct>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="Uart" uuid="4dfc07ff-71ed-46ec-9574-24f994a59c08" type="Uart" type_id="Uart" mode="autosar" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="Uart">
+                        <setting name="Name" value="Uart"/>
+                        <struct name="ConfigTimeSupport">
+                           <setting name="POST_BUILD_VARIANT_USED" value="false"/>
+                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-PRE-COMPILE"/>
+                        </struct>
+                        <struct name="GeneralConfiguration" quick_selection="Default">
+                           <setting name="Name" value="GeneralConfiguration"/>
+                           <setting name="UartDevErrorDetect" value="true"/>
+                           <setting name="DisableUartRuntimeErrorDetect" value="false"/>
+                           <setting name="UartMultipartitionSupport" value="false"/>
+                           <setting name="UartEnableUserModeSupport" value="false"/>
+                           <setting name="UartTimeoutMethod" value="OSIF_COUNTER_DUMMY"/>
+                           <setting name="UartTimeoutDuration" value="0"/>
+                           <setting name="UartDmaEnable" value="false"/>
+                           <setting name="UartVersionInfoApi" value="false"/>
+                           <array name="UartEcucPartitionRef"/>
+                           <setting name="UartCallbackCapability" value="false"/>
+                           <array name="UartCallback">
+                              <setting name="0" value=""/>
+                           </array>
+                        </struct>
+                        <struct name="UartGlobalConfig">
+                           <setting name="Name" value="UartGlobalConfig"/>
+                           <array name="UartChannel">
+                              <struct name="0">
+                                 <setting name="Name" value="UartChannel_0"/>
+                                 <setting name="UartHwUsing" value="LPUART_IP"/>
+                                 <setting name="UartChannelId" value="0"/>
+                                 <setting name="UartClockRef" value="/Mcu/Mcu/McuModuleConfiguration/McuClockSettingConfig_0/LPUART_2"/>
+                                 <array name="UartChannelEcucPartitionRef"/>
+                                 <struct name="DetailModuleConfiguration">
+                                    <setting name="Name" value="DetailModuleConfiguration"/>
+                                    <setting name="UartHwChannel" value="LPUART_6"/>
+                                    <setting name="DesireBaudrate" value="LPUART_UART_BAUDRATE_921600"/>
+                                    <setting name="CustomBaudrateMantissa" value="1"/>
+                                    <setting name="CustomBaudrateDivisor" value="4"/>
+                                    <setting name="UartInteruptDmaMethod" value="LPUART_UART_IP_USING_INTERRUPTS"/>
+                                    <array name="UartDmaTxChannelRef"/>
+                                    <array name="UartDmaRxChannelRef"/>
+                                    <setting name="UartParityType" value="LPUART_UART_IP_PARITY_DISABLED"/>
+                                    <setting name="UartStopBitNumber" value="LPUART_UART_IP_ONE_STOP_BIT"/>
+                                    <setting name="UartWordLength" value="LPUART_UART_IP_8_BITS_PER_CHAR"/>
+                                    <setting name="UartInternalLoopbackEnable" value="false"/>
+                                    <setting name="UartTimeoutEnable" value="false"/>
+                                 </struct>
+                                 <struct name="FlexioModuleConfiguration">
+                                    <setting name="Name" value="FlexioModuleConfiguration"/>
+                                    <setting name="UartHwChannelRef" value="/Mcl/Mcl/MclConfig/FlexioCommon_0/FlexioMclLogicChannels_0"/>
+                                    <setting name="FlexioUartInteruptDmaMethod" value="FLEXIO_UART_IP_DRIVER_TYPE_INTERRUPTS"/>
+                                    <array name="FlexioDmaChannelRef"/>
+                                    <setting name="DesireBaudrate" value="FLEXIO_UART_BAUDRATE_9600"/>
+                                    <setting name="CustomTimerDecrement" value="FLEXIO_TIMER_DECREMENT_FXIO_CLK_SHIFT_TMR"/>
+                                    <setting name="CustomBaudrateDivider" value="2"/>
+                                    <setting name="bitCount" value="FLEXIO_UART_IP_8_BITS_PER_CHAR"/>
+                                    <setting name="driverDirection" value="FLEXIO_UART_IP_DIRECTION_TX"/>
+                                 </struct>
+                              </struct>
+                           </array>
+                        </struct>
+                        <struct name="CommonPublishedInformation" quick_selection="Default">
+                           <setting name="Name" value="CommonPublishedInformation"/>
+                           <setting name="ModuleId" value="255"/>
+                           <setting name="VendorId" value="43"/>
+                           <setting name="VendorApiInfix" value=""/>
+                           <setting name="ArReleaseMajorVersion" value="4"/>
+                           <setting name="ArReleaseMinorVersion" value="9"/>
+                           <setting name="ArReleaseRevisionVersion" value="0"/>
+                           <setting name="SwMajorVersion" value="7"/>
+                           <setting name="SwMinorVersion" value="0"/>
+                           <setting name="SwPatchVersion" value="1"/>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="Gpt" uuid="cdd700ec-4163-44ee-87da-0f8d703d9189" type="Gpt" type_id="Gpt" mode="autosar" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="Gpt">
+                        <setting name="Name" value="Gpt"/>
+                        <struct name="ConfigTimeSupport">
+                           <setting name="POST_BUILD_VARIANT_USED" value="false"/>
+                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-PRE-COMPILE"/>
+                        </struct>
+                        <struct name="GptChannelConfigSet">
+                           <setting name="Name" value="GptChannelConfigSet"/>
+                           <array name="GptChannelConfiguration">
+                              <struct name="0">
+                                 <setting name="Name" value="GptChannelConfiguration_0"/>
+                                 <setting name="GptChannelId" value="0"/>
+                                 <setting name="GptHwIp" value="PIT"/>
+                                 <setting name="GptModuleRef" value="/Gpt/Gpt/GptChannelConfigSet/Pit_0/PitChannel_0"/>
+                                 <setting name="GptChannelMode" value="GPT_CH_MODE_CONTINUOUS"/>
+                                 <setting name="GptChannelClkSrcRef" value="/Gpt/Gpt/GptDriverConfiguration/GptClockReferencePoint_0"/>
+                                 <setting name="GptChannelTickValueMax" value="4294967295"/>
+                                 <setting name="GptEnableWakeup" value="false"/>
+                                 <array name="GptNotification">
+                                    <setting name="0" value="Can_Timer_Timeout"/>
+                                 </array>
+                                 <array name="GptChannelEcucPartitionRef"/>
+                                 <array name="GptWakeupConfiguration"/>
+                              </struct>
+                           </array>
+                           <array name="GptPit">
+                              <struct name="0">
+                                 <setting name="Name" value="Pit_0"/>
+                                 <setting name="GptPitModule" value="PIT_0"/>
+                                 <setting name="PitFreezeEnable" value="false"/>
+                                 <array name="GptPitChannels">
+                                    <struct name="0">
+                                       <setting name="Name" value="PitChannel_0"/>
+                                       <setting name="GptPitChannel" value="CH_0"/>
+                                       <setting name="ChainMode" value="false"/>
+                                    </struct>
+                                 </array>
+                              </struct>
+                           </array>
+                           <array name="GptStm"/>
+                           <array name="GptRtc"/>
+                           <array name="GptEmios"/>
+                        </struct>
+                        <array name="GptHwConfiguration">
+                           <struct name="0">
+                              <setting name="Name" value="GptHwConfiguration_0"/>
+                              <setting name="GptIsrHwId" value="STM_0_CH_0"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="1">
+                              <setting name="Name" value="GptHwConfiguration_1"/>
+                              <setting name="GptIsrHwId" value="STM_0_CH_1"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="2">
+                              <setting name="Name" value="GptHwConfiguration_2"/>
+                              <setting name="GptIsrHwId" value="STM_0_CH_2"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="3">
+                              <setting name="Name" value="GptHwConfiguration_3"/>
+                              <setting name="GptIsrHwId" value="STM_0_CH_3"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="4">
+                              <setting name="Name" value="GptHwConfiguration_4"/>
+                              <setting name="GptIsrHwId" value="PIT_0_CH_RTI"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="5">
+                              <setting name="Name" value="GptHwConfiguration_5"/>
+                              <setting name="GptIsrHwId" value="PIT_0_CH_0"/>
+                              <setting name="GptIsrEnable" value="true"/>
+                              <setting name="GptChannelIsUsed" value="true"/>
+                           </struct>
+                           <struct name="6">
+                              <setting name="Name" value="GptHwConfiguration_6"/>
+                              <setting name="GptIsrHwId" value="PIT_0_CH_1"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="7">
+                              <setting name="Name" value="GptHwConfiguration_7"/>
+                              <setting name="GptIsrHwId" value="PIT_0_CH_2"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="8">
+                              <setting name="Name" value="GptHwConfiguration_8"/>
+                              <setting name="GptIsrHwId" value="PIT_0_CH_3"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="9">
+                              <setting name="Name" value="GptHwConfiguration_9"/>
+                              <setting name="GptIsrHwId" value="PIT_1_CH_0"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="10">
+                              <setting name="Name" value="GptHwConfiguration_10"/>
+                              <setting name="GptIsrHwId" value="PIT_1_CH_1"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="11">
+                              <setting name="Name" value="GptHwConfiguration_11"/>
+                              <setting name="GptIsrHwId" value="PIT_1_CH_2"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="12">
+                              <setting name="Name" value="GptHwConfiguration_12"/>
+                              <setting name="GptIsrHwId" value="PIT_1_CH_3"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="13">
+                              <setting name="Name" value="GptHwConfiguration_13"/>
+                              <setting name="GptIsrHwId" value="EMIOS_0_CH_0"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="14">
+                              <setting name="Name" value="GptHwConfiguration_14"/>
+                              <setting name="GptIsrHwId" value="EMIOS_0_CH_1"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="15">
+                              <setting name="Name" value="GptHwConfiguration_15"/>
+                              <setting name="GptIsrHwId" value="EMIOS_0_CH_2"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="16">
+                              <setting name="Name" value="GptHwConfiguration_16"/>
+                              <setting name="GptIsrHwId" value="EMIOS_0_CH_3"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="17">
+                              <setting name="Name" value="GptHwConfiguration_17"/>
+                              <setting name="GptIsrHwId" value="EMIOS_0_CH_4"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="18">
+                              <setting name="Name" value="GptHwConfiguration_18"/>
+                              <setting name="GptIsrHwId" value="EMIOS_0_CH_5"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="19">
+                              <setting name="Name" value="GptHwConfiguration_19"/>
+                              <setting name="GptIsrHwId" value="EMIOS_0_CH_6"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="20">
+                              <setting name="Name" value="GptHwConfiguration_20"/>
+                              <setting name="GptIsrHwId" value="EMIOS_0_CH_7"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="21">
+                              <setting name="Name" value="GptHwConfiguration_21"/>
+                              <setting name="GptIsrHwId" value="EMIOS_0_CH_8"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="22">
+                              <setting name="Name" value="GptHwConfiguration_22"/>
+                              <setting name="GptIsrHwId" value="EMIOS_0_CH_16"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="23">
+                              <setting name="Name" value="GptHwConfiguration_23"/>
+                              <setting name="GptIsrHwId" value="EMIOS_0_CH_22"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="24">
+                              <setting name="Name" value="GptHwConfiguration_24"/>
+                              <setting name="GptIsrHwId" value="EMIOS_0_CH_23"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="25">
+                              <setting name="Name" value="GptHwConfiguration_25"/>
+                              <setting name="GptIsrHwId" value="EMIOS_1_CH_0"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="26">
+                              <setting name="Name" value="GptHwConfiguration_26"/>
+                              <setting name="GptIsrHwId" value="EMIOS_1_CH_8"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="27">
+                              <setting name="Name" value="GptHwConfiguration_27"/>
+                              <setting name="GptIsrHwId" value="EMIOS_1_CH_16"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="28">
+                              <setting name="Name" value="GptHwConfiguration_28"/>
+                              <setting name="GptIsrHwId" value="EMIOS_1_CH_22"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="29">
+                              <setting name="Name" value="GptHwConfiguration_29"/>
+                              <setting name="GptIsrHwId" value="EMIOS_1_CH_23"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="30">
+                              <setting name="Name" value="GptHwConfiguration_30"/>
+                              <setting name="GptIsrHwId" value="RTC_0_CH_0"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                           <struct name="31">
+                              <setting name="Name" value="GptHwConfiguration_31"/>
+                              <setting name="GptIsrHwId" value="STM_0_PREDEF"/>
+                              <setting name="GptIsrEnable" value="false"/>
+                              <setting name="GptChannelIsUsed" value="false"/>
+                           </struct>
+                        </array>
+                        <struct name="GptConfigurationOfOptApiServices">
+                           <setting name="Name" value="GptConfigurationOfOptApiServices"/>
+                           <setting name="GptDeinitApi" value="false"/>
+                           <setting name="GptEnableDisableNotificationApi" value="true"/>
+                           <setting name="GptTimeElapsedApi" value="false"/>
+                           <setting name="GptTimeRemainingApi" value="false"/>
+                           <setting name="GptVersionInfoApi" value="false"/>
+                           <setting name="GptWakeupFunctionalityApi" value="false"/>
+                           <setting name="GptPredefTimerFunctionalityApi" value="false"/>
+                        </struct>
+                        <struct name="GptAutosarExt">
+                           <setting name="Name" value="GptAutosarExt"/>
+                           <setting name="GptEnableDualClockMode" value="false"/>
+                           <setting name="GptChangeNextTimeoutValueApi" value="false"/>
+                           <setting name="GptEnableUserModeSupport" value="false"/>
+                           <setting name="ChainModeApi" value="false"/>
+                           <setting name="GptStandbyWakeupSupport" value="false"/>
+                           <setting name="GptEnableTriggers" value="false"/>
+                        </struct>
+                        <struct name="GptDriverConfiguration">
+                           <setting name="Name" value="GptDriverConfiguration"/>
+                           <setting name="GptDevErrorDetect" value="false"/>
+                           <setting name="GptTimeoutMethod" value="OSIF_COUNTER_DUMMY"/>
+                           <setting name="GptTimeoutDuration" value="200"/>
+                           <setting name="GptReportWakeupSource" value="false"/>
+                           <setting name="GptMultiPartitionSupport" value="false"/>
+                           <setting name="GptPredefTimer100us32bitEnable" value="false"/>
+                           <setting name="GptPredefTimer1usEnablingGrade" value="GPT_PREDEF_TIMER_1US_DISABLED"/>
+                           <array name="GptEcucPartitionRef"/>
+                           <array name="GptKernelEcucPartitionRef"/>
+                           <array name="GptClockReferencePoint">
+                              <struct name="0">
+                                 <setting name="Name" value="GptClockReferencePoint_0"/>
+                                 <setting name="GptClockReference" value="/Mcu/Mcu/McuModuleConfiguration/McuClockSettingConfig_0/pit0"/>
+                              </struct>
+                           </array>
+                        </struct>
+                        <struct name="GptPredefTimerConfiguration">
+                           <setting name="Name" value="GptPredefTimerConfiguration"/>
+                           <array name="GptPredefTimer_1us_16Bit"/>
+                           <array name="GptPredefTimer_1us_24Bit"/>
+                           <array name="GptPredefTimer_1us_32Bit"/>
+                           <array name="GptPredefTimer_100us_32Bit"/>
+                        </struct>
+                        <struct name="CommonPublishedInformation" quick_selection="Default">
+                           <setting name="Name" value="CommonPublishedInformation"/>
+                           <setting name="ArReleaseMajorVersion" value="4"/>
+                           <setting name="ArReleaseMinorVersion" value="9"/>
+                           <setting name="ArReleaseRevisionVersion" value="0"/>
+                           <setting name="ModuleId" value="100"/>
+                           <setting name="SwMajorVersion" value="7"/>
+                           <setting name="SwMinorVersion" value="0"/>
+                           <setting name="SwPatchVersion" value="1"/>
+                           <setting name="VendorId" value="43"/>
+                           <array name="VendorApiInfix"/>
                         </struct>
                      </config_set>
                   </instance>

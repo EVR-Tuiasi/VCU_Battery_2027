@@ -49,7 +49,7 @@ extern "C"{
 int main(void)
 {
 	    /* Initialize the Mcu driver */
-	    Mcu_Init(&Mcu_Config);
+	    Mcu_Init(NULL_PTR);
 
 	    /* Initialize the clock tree and apply PLL as system clock */
 	    Mcu_InitClock(McuClockSettingConfig_0);

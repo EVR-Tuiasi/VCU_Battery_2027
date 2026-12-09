@@ -7,6 +7,7 @@
 -DCPU_S32K312
 -DCPU_CORTEX_M7
 -I../RTD/include
+-I"C:/Users/andrei/workspaceS32DS.3.6.7/VCU_Battery_S32K312MINI_EVB/include"
 -IC:/Users/andrei/workspaceS32DS.3.6.7/VCU_Battery_S32K312MINI_EVB/generate/include
 -IC:/Users/andrei/workspaceS32DS.3.6.7/VCU_Battery_S32K312MINI_EVB/RTD/include
 -I"C:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/header/"
