@@ -37,6 +37,7 @@ extern "C"{
 #include "Mcu.h"
 #include "Port.h"
 #include "Dio.h"
+#include "Spi.h"
 
 /* User includes */
 
@@ -59,6 +60,10 @@ int main(void)
 	    Mcu_SetMode(McuModeSettingConf_0);
 
 	    Port_Init(NULL_PTR);
+
+	    Spi_Init(NULL_PTR);
+
+
 
 		while(1){
 			;;
