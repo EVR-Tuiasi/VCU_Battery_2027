@@ -567,11 +567,6 @@
                   <data type="Version">1.0.0</data>
                </feature>
             </dependency>
-            <dependency resourceType="Tool" resourceId="Clocks" description="The Clocks tool is required by the Peripherals tool, but it is disabled." problem_level="2" source="Peripherals">
-               <feature name="enabled" evaluation="equal">
-                  <data>true</data>
-               </feature>
-            </dependency>
          </dependencies>
          <generated_project_files>
             <file path="board/Siul2_Port_Ip_Cfg.c" update_enabled="true"/>
@@ -1162,6 +1157,10 @@
                                     </struct>
                                     <struct name="3">
                                        <setting name="Name" value="pit0"/>
+                                       <setting name="McuClockFrequencySelect" value="AIPS_SLOW_CLK"/>
+                                    </struct>
+                                    <struct name="4">
+                                       <setting name="Name" value="SPI"/>
                                        <setting name="McuClockFrequencySelect" value="AIPS_SLOW_CLK"/>
                                     </struct>
                                  </array>
@@ -4559,24 +4558,24 @@
                         <struct name="SpiDriver">
                            <setting name="Name" value="SpiDriver"/>
                            <array name="SpiMaxChannel">
-                              <setting name="0" value="0"/>
+                              <setting name="0" value="1"/>
                            </array>
                            <array name="SpiMaxJob">
-                              <setting name="0" value="0"/>
+                              <setting name="0" value="1"/>
                            </array>
                            <array name="SpiMaxSequence">
-                              <setting name="0" value="0"/>
+                              <setting name="0" value="1"/>
                            </array>
                            <array name="SpiChannel">
                               <struct name="0">
                                  <setting name="Name" value="SpiChannel_0"/>
                                  <setting name="SpiChannelId" value="0"/>
-                                 <setting name="SpiChannelType" value="IB"/>
-                                 <setting name="SpiDataWidth" value="32"/>
+                                 <setting name="SpiChannelType" value="EB"/>
+                                 <setting name="SpiDataWidth" value="8"/>
                                  <array name="SpiDefaultData">
-                                    <setting name="0" value="1"/>
+                                    <setting name="0" value="0"/>
                                  </array>
-                                 <setting name="SpiEbMaxLength" value="1"/>
+                                 <setting name="SpiEbMaxLength" value="100"/>
                                  <setting name="SpiIbNBuffers" value="4"/>
                                  <setting name="SpiTransferStart" value="LSB"/>
                                  <setting name="SpiByteSwapTransfer" value="false"/>
@@ -4653,8 +4652,8 @@
                            <setting name="Name" value="SpiGeneral"/>
                            <setting name="SpiMultipartitionSupport" value="false"/>
                            <setting name="SpiCancelApi" value="true"/>
-                           <setting name="SpiChannelBuffersAllowed" value="0"/>
-                           <setting name="SpiDevErrorDetect" value="false"/>
+                           <setting name="SpiChannelBuffersAllowed" value="1"/>
+                           <setting name="SpiDevErrorDetect" value="true"/>
                            <setting name="SpiHwStatusApi" value="true"/>
                            <setting name="SpiInterruptibleSeqAllowed" value="false"/>
                            <setting name="SpiLevelDelivered" value="2"/>
@@ -4674,7 +4673,7 @@
                                  <setting name="SpiPhyUnitMapping" value="LPSPI_1"/>
                                  <setting name="SpiPinConfiguration" value="0"/>
                                  <setting name="SpiSamplePoint" value="0"/>
-                                 <setting name="SpiPhyUnitClockRef" value="/Mcu/Mcu/McuModuleConfiguration/McuClockSettingConfig_0/McuClockReferencePoint_0"/>
+                                 <setting name="SpiPhyUnitClockRef" value="/Mcu/Mcu/McuModuleConfiguration/McuClockSettingConfig_0/SPI"/>
                                  <array name="SpiPhyUnitAlternateClockRef"/>
                                  <setting name="SpiPhyUnitMode" value="SPI_MASTER"/>
                                  <setting name="SpiPhyUnitAsyncUseDma" value="false"/>
