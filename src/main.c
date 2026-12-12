@@ -50,13 +50,15 @@ int main(void)
 {
 	    /* Initialize the Mcu driver */
 	    Mcu_Init(NULL_PTR);
-
-	    /* Initialize the clock tree and apply PLL as system clock */
 	    Mcu_InitClock(McuClockSettingConfig_0);
-
-	    /* Apply a mode configuration */
+		while(MCU_PLL_LOCKED != Mcu_GetPllStatus())
+		{
+			 ;
+		}
+		Mcu_DistributePllClock();
 	    Mcu_SetMode(McuModeSettingConf_0);
-		Port_Init(NULL_PTR);
+
+	    Port_Init(NULL_PTR);
 
 		while(1){
 			;;
