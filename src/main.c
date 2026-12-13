@@ -1,74 +1,115 @@
-/*==================================================================================================
-* Project : RTD AUTOSAR 4.9
-* Platform : CORTEXM
-* Peripheral : S32K3XX
-* Dependencies : none
-*
-* Autosar Version : 4.9.0
-* Autosar Revision : ASR_REL_4_9_REV_0000
-* Autosar Conf.Variant :
-* SW Version : 7.0.1
-* Build Version : S32K3_RTD_7_0_1_D2602_ASR_REL_4_9_REV_0000_20260206
-*
-* Copyright 2020 - 2026 NXP
-*
-* NXP Confidential and Proprietary. This software is owned or controlled by NXP and may only be
-*   used strictly in accordance with the applicable license terms. By expressly
-*   accepting such terms or by downloading, installing, activating and/or otherwise
-*   using the software, you are agreeing that you have read, and that you agree to
-*   comply with and are bound by, such license terms. If you do not agree to be
-*   bound by the applicable license terms, then you may not retain, install,
-*   activate or otherwise use the software.
-==================================================================================================*/
-
-/**
-*   @file main.c
-*
-*   @addtogroup main_module main module documentation
-*   @{
-*/
 
 #ifdef __cplusplus
-extern "C"{
+extern "C" {
 #endif
 
-/* Including necessary configuration files. */
-#include "Mcal.h"
+
+/*==================================================================================================
+*                                        INCLUDE FILES
+* 1) system and project includes
+* 2) needed interfaces from external units
+* 3) internal and external interfaces from this unit
+==================================================================================================*/
 #include "Mcu.h"
 #include "Port.h"
+#include "Platform.h"
+#include "Can_GeneralTypes.h"
+#include "Can_43_FLEXCAN.h"
+#include "CanIf.h"
+#include "SchM_Can_43_FLEXCAN.h"
+#include "CDD_Uart.h"
 #include "Dio.h"
+#include "Mcl.h"
+#include "Gpt.h"
 #include "Spi.h"
+#include "CanMessaging.h"
+#include "UartMessaging.h"
 
-/* User includes */
+/*==================================================================================================
+*                          LOCAL TYPEDEFS (STRUCTURES, UNIONS, ENUMS)
+==================================================================================================*/
 
-/*!
-  \brief The main function for the project.
-  \details The startup initialization sequence is the following:
- * - startup asm routine
- * - main()
-*/
+/*==================================================================================================
+*                                       LOCAL MACROS
+==================================================================================================*/
+#define BMS_SPI_CHANNEL 0U
+
+/*==================================================================================================
+*                                      LOCAL CONSTANTS
+==================================================================================================*/
+
+
+/*==================================================================================================
+*                                      LOCAL VARIABLES
+==================================================================================================*/
+
+
+/*==================================================================================================
+*                                      GLOBAL CONSTANTS
+==================================================================================================*/
+/*==================================================================================================
+*                                      GLOBAL VARIABLES
+==================================================================================================*/
+Spi_DataBufferType writeBuffer[64], readBuffer[64];
+
+/*==================================================================================================
+*                                   LOCAL FUNCTION PROTOTYPES
+==================================================================================================*/
+
+
+/*==================================================================================================
+*                                       LOCAL FUNCTIONS
+==================================================================================================*/
+
+
+/*==================================================================================================
+*                                       GLOBAL FUNCTIONS
+==================================================================================================*/
+
 int main(void)
 {
-	    /* Initialize the Mcu driver */
-	    Mcu_Init(NULL_PTR);
-	    Mcu_InitClock(McuClockSettingConfig_0);
-		while(MCU_PLL_LOCKED != Mcu_GetPllStatus())
-		{
-			 ;
-		}
-		Mcu_DistributePllClock();
-	    Mcu_SetMode(McuModeSettingConf_0);
+	Mcu_Init(NULL_PTR);
+	Mcu_InitClock(McuModeSettingConf_0);
+	while(MCU_PLL_LOCKED != Mcu_GetPllStatus())
+	{
+		 ;
+	}
+	Mcu_DistributePllClock();
+	Mcu_SetMode(McuModeSettingConf_0);
+	Mcl_Init(NULL_PTR);
+	Port_Init(NULL_PTR);
+	Platform_Init(NULL_PTR);
+	Can_43_FLEXCAN_Init(NULL_PTR);
+	CanIf_Init(NULL_PTR);
+	Gpt_Init(NULL_PTR);
+	Spi_Init(NULL_PTR);
 
-	    Port_Init(NULL_PTR);
+	CanMessaging_Init();
+	UartMessaging_Init();
 
-	    Spi_Init(NULL_PTR);
+	//CanMessaging_Test();
+	//UartMessaging_Test();
 
+	Spi_SetupEB(BMS_SPI_CHANNEL, writeBuffer, readBuffer, 64U);
 
+	for(uint8_t i = 0; i < 64; i++){
+		writeBuffer[i] = 0xAA;
+	}
 
-		while(1){
-			;;
-		}
+	volatile uint32_t delei = 100000U;
+	volatile Spi_SeqResultType res;
+
+	while(1){
+		Spi_SyncTransmit(0U);
+		do{
+			res =  Spi_GetSequenceResult(0U);
+		}while(SPI_SEQ_PENDING == res);
+		while(delei--);
+		delei = 100000U;
+
+	}
 }
+
 
 #ifdef __cplusplus
 }

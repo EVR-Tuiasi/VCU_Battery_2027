@@ -2,7 +2,7 @@
 --entry=Reset_Handler
 -ggdb3
 -T
-"C:/Users/andrei/workspaceS32DS.3.6.7/VCU_Battery_S32K312MINI_EVB/Project_Settings/Linker_Files/linker_flash_s32k312.ld"
+"C:/Github/VCU_Battery_2027/Project_Settings/Linker_Files/linker_flash_s32k312.ld"
 -Wl,-Map,"VCU_Battery_S32K312MINI_EVB.map"
 -mcpu=cortex-m7
 -mthumb
@@ -150,7 +150,6 @@
 "./generate/src/Gpt_Cfg.o"
 "./generate/src/Gpt_Ipw_PBcfg.o"
 "./generate/src/Gpt_PBcfg.o"
-"./generate/src/Igf_Port_Ip_Cfg.o"
 "./generate/src/Igf_Port_Ip_PBcfg.o"
 "./generate/src/IntCtrl_Ip_Cfg.o"
 "./generate/src/Lcu_Ip_Cfg.o"
