@@ -745,7 +745,7 @@
 	<storageModule moduleId="org.eclipse.embsys" parent_project="true" register_architecture="" register_board="---  none ---" register_chip="" register_core="" register_vendor=""/>
 	<storageModule moduleId="org.eclipse.cdt.make.core.buildtargets"/>
 	<storageModule moduleId="com.nxp.s32ds.cle.uct.core">
-		<sdkComponents>platform.driver.Platform;platform.driver.det;platform.driver.rte_platform;platform.driver.Can_43_FLEXCAN;platform.driver.rte_can;platform.driver.clock;platform.driver.rte_mcu;platform.driver.osif;platform.driver.rte_osif;platform.driver.mcu;platform.driver.port;platform.driver.rte_port;platform.driver.mcl;platform.driver.rte_mcl;platform.driver.CanIf;platform.driver.dio;platform.driver.rte_dio;platform.driver.ecum;platform.driver.uart;platform.driver.rte_uart;platform.driver.gpt;platform.driver.rte_gpt;platform.driver.spi;platform.driver.rte_spi</sdkComponents>
+		<sdkComponents>platform.driver.Platform;platform.driver.det;platform.driver.rte_platform;platform.driver.Can_43_FLEXCAN;platform.driver.rte_can;platform.driver.clock;platform.driver.rte_mcu;platform.driver.osif;platform.driver.rte_osif;platform.driver.mcu;platform.driver.port;platform.driver.rte_port;platform.driver.mcl;platform.driver.rte_mcl;platform.driver.CanIf;platform.driver.dio;platform.driver.rte_dio;platform.driver.ecum;platform.driver.uart;platform.driver.rte_uart;platform.driver.gpt;platform.driver.rte_gpt;platform.driver.spi;platform.driver.rte_spi;platform.driver.adc;platform.driver.rte_adc</sdkComponents>
 	</storageModule>
 	<storageModule moduleId="com.nxp.s32ds.cle.uct.internal.core.toolchainSettings">
 		<COND_TOOLCHAIN_LIBRARIES/>
@@ -755,7 +755,7 @@
 		<COND_TOOLCHAIN_CUSTOM_OPTION/>
 	</storageModule>
 	<storageModule moduleId="com.nxp.s32ds.cle.uct.internal.core.toolchainScriptProfile">
-		<COND_TOOLCHAIN_COMPONENTS_OPTION>COPY=platform.driver.Platform;platform.driver.clock;platform.driver.osif;platform.driver.mcu;platform.driver.ecum;platform.driver.port;platform.driver.dio;platform.driver.spi;platform.driver.gpt;platform.driver.Can_43_FLEXCAN;platform.driver.uart;platform.driver.mcl;platform.driver.CanIf</COND_TOOLCHAIN_COMPONENTS_OPTION>
+		<COND_TOOLCHAIN_COMPONENTS_OPTION>COPY=platform.driver.Platform;platform.driver.clock;platform.driver.adc;platform.driver.osif;platform.driver.mcu;platform.driver.ecum;platform.driver.port;platform.driver.dio;platform.driver.spi;platform.driver.gpt;platform.driver.Can_43_FLEXCAN;platform.driver.uart;platform.driver.mcl;platform.driver.CanIf</COND_TOOLCHAIN_COMPONENTS_OPTION>
 	</storageModule>
 	<storageModule moduleId="refreshScope" versionNumber="2">
 		<configuration configurationName="Release_FLASH">
