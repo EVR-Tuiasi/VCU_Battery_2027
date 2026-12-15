@@ -38,8 +38,9 @@ extern "C"{
 #include "Port.h"
 #include "Dio.h"
 #include "Spi.h"
-
+#include "Platform.h"
 /* User includes */
+#include "Thermistors.h"
 
 /*!
   \brief The main function for the project.
@@ -61,8 +62,10 @@ int main(void)
 
 	    Port_Init(NULL_PTR);
 
-	    Spi_Init(NULL_PTR);
+	    Platform_Init(NULL_PTR);
+	    //Spi_Init(NULL_PTR);
 
+	    Thermistors_Setup();
 
 
 		while(1){

@@ -6,18 +6,21 @@
 C_SRCS += \
 ../src/CanMessaging.c \
 ../src/Messaging.c \
+../src/Thermistors.c \
 ../src/UartMessaging.c \
 ../src/main.c 
 
 OBJS += \
 ./src/CanMessaging.o \
 ./src/Messaging.o \
+./src/Thermistors.o \
 ./src/UartMessaging.o \
 ./src/main.o 
 
 C_DEPS += \
 ./src/CanMessaging.d \
 ./src/Messaging.d \
+./src/Thermistors.d \
 ./src/UartMessaging.d \
 ./src/main.d 
 

@@ -15,6 +15,8 @@
 -I"C:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/Platform_TS_T40D34M70I1R0/include/"
 -I"C:/NXP/S32DS.3.6.7/S32DS/software/PlatformSDK_S32K3/RTD/Platform_TS_T40D34M70I1R0/startup/include/"
 -I"C:/Users/andrei/workspaceS32DS.3.6.7/VCU_Battery_S32K312MINI_EVB/board"
+-I"C:/Users/andrei/workspaceS32DS.3.6.7/VCU_Battery_S32K312MINI_EVB/generate/include"
+-I"C:/Users/andrei/workspaceS32DS.3.6.7/VCU_Battery_S32K312MINI_EVB/generate/src"
 -Os
 -funsigned-char
 -fomit-frame-pointer
