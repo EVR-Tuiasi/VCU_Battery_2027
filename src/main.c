@@ -33,6 +33,7 @@ extern "C" {
 *                                       LOCAL MACROS
 ==================================================================================================*/
 #define BMS_SPI_CHANNEL 0U
+#define DATA_LENGHT 64U
 
 /*==================================================================================================
 *                                      LOCAL CONSTANTS
@@ -50,7 +51,7 @@ extern "C" {
 /*==================================================================================================
 *                                      GLOBAL VARIABLES
 ==================================================================================================*/
-Spi_DataBufferType writeBuffer[64], readBuffer[64];
+Spi_DataBufferType writeBuffer[DATA_LENGHT], readBuffer[DATA_LENGHT];
 
 /*==================================================================================================
 *                                   LOCAL FUNCTION PROTOTYPES
@@ -90,23 +91,18 @@ int main(void)
 	//CanMessaging_Test();
 	//UartMessaging_Test();
 
-	Spi_SetupEB(BMS_SPI_CHANNEL, writeBuffer, readBuffer, 64U);
+	Spi_SetupEB(BMS_SPI_CHANNEL, writeBuffer, readBuffer, DATA_LENGHT);
 
-	for(uint8_t i = 0; i < 64; i++){
-		writeBuffer[i] = 0xAA;
-	}
-
-	volatile uint32_t delei = 100000U;
 	volatile Spi_SeqResultType res;
+	for(int i = 0; i < DATA_LENGHT; i++){
+		writeBuffer[i] = i;
+	}
 
 	while(1){
 		Spi_SyncTransmit(0U);
 		do{
 			res =  Spi_GetSequenceResult(0U);
 		}while(SPI_SEQ_PENDING == res);
-		while(delei--);
-		delei = 100000U;
-
 	}
 }
 

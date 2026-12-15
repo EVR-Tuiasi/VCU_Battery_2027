@@ -567,11 +567,6 @@
                   <data type="Version">1.0.0</data>
                </feature>
             </dependency>
-            <dependency resourceType="Tool" resourceId="Clocks" description="The Clocks tool is required by the Peripherals tool, but it is disabled." problem_level="2" source="Peripherals">
-               <feature name="enabled" evaluation="equal">
-                  <data>true</data>
-               </feature>
-            </dependency>
          </dependencies>
          <generated_project_files>
             <file path="board/Siul2_Port_Ip_Cfg.c" update_enabled="true"/>
@@ -4591,7 +4586,7 @@
                            <array name="SpiExternalDevice">
                               <struct name="0">
                                  <setting name="Name" value="SpiExternalDevice_0"/>
-                                 <setting name="SpiBaudrate" value="1000000"/>
+                                 <setting name="SpiBaudrate" value="2000000"/>
                                  <setting name="SpiUseBaudrateConfig" value="false"/>
                                  <array name="SpiBaudrateConfigRef"/>
                                  <setting name="SpiCsIdentifier" value="PCS3"/>
@@ -4603,7 +4598,7 @@
                                  <setting name="SpiEnableCs" value="true"/>
                                  <setting name="SpiHwUnit" value="CSIB0"/>
                                  <setting name="SpiShiftClockIdleLevel" value="HIGH"/>
-                                 <setting name="SpiTimeClk2Cs" value="0.000001"/>
+                                 <setting name="SpiTimeClk2Cs" value="0.0000005"/>
                                  <setting name="SpiTimeCs2Clk" value="0.000001"/>
                                  <setting name="SpiTimeCs2Cs" value="0.000001"/>
                                  <array name="SpiTimeClk2Clk"/>
