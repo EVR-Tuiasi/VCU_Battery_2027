@@ -11,7 +11,9 @@
 #include "Dio.h"
 #include "Port.h"
 
-static const Dio_ChannelType DioGrounds[16] =
+#define THERMISTOR_BANKS 16
+
+static const Dio_ChannelType DioGrounds[THERMISTOR_BANKS] =
 {
     DioConf_DioChannel_GND_1,
     DioConf_DioChannel_GND_2,
@@ -31,7 +33,7 @@ static const Dio_ChannelType DioGrounds[16] =
     DioConf_DioChannel_GND_16
 };
 
-static const Port_PinType PortGrounds[16] =
+static const Port_PinType PortGrounds[THERMISTOR_BANKS] =
 {
 	PortConf_PortPin_GND_1,
 	PortConf_PortPin_GND_2,
@@ -51,9 +53,7 @@ static const Port_PinType PortGrounds[16] =
 	PortConf_PortPin_GND_16
 };
 
-
 void Thermistors_Setup(void);
-
-
+Std_ReturnType Thermistors_Read_Bank(int Bank);
 
 #endif /* INCLUDE_THERMISTORS_H_ */

@@ -69,7 +69,7 @@ int main(void)
 
 
 		while(1){
-			;;
+			Thermistors_Read_Bank(0);
 		}
 }
 
