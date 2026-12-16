@@ -33,7 +33,7 @@ VCU_Battery_S32K312MINI_EVB.siz \
 all: VCU_Battery_S32K312MINI_EVB.elf secondary-outputs
 
 # Tool invocations
-VCU_Battery_S32K312MINI_EVB.elf: $(OBJS) C:/Users/andrei/workspaceS32DS.3.6.7/VCU_Battery_S32K312MINI_EVB/Project_Settings/Linker_Files/linker_flash_s32k312.ld $(USER_OBJS)
+VCU_Battery_S32K312MINI_EVB.elf: $(OBJS) C:/Users/andrei/workspaceS32DS.3.6.7/VCU_Battery_S32K312MINI_EVB/Project_Settings/Linker_Files/linker_ram_s32k312.ld $(USER_OBJS)
 	@echo 'Building target: $@'
 	@echo 'Invoking: Standard S32DS C Linker'
 	arm-none-eabi-gcc -o "VCU_Battery_S32K312MINI_EVB.elf" "@VCU_Battery_S32K312MINI_EVB.args"  $(USER_OBJS)

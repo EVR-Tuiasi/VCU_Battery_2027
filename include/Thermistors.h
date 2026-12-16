@@ -55,5 +55,6 @@ static const Port_PinType PortGrounds[THERMISTOR_BANKS] =
 
 void Thermistors_Setup(void);
 Std_ReturnType Thermistors_Read_Bank(int Bank);
+Std_ReturnType Thermistors_Read_All_Banks(void);
 
 #endif /* INCLUDE_THERMISTORS_H_ */

@@ -67,9 +67,8 @@ int main(void)
 
 	    Thermistors_Setup();
 
-
 		while(1){
-			Thermistors_Read_Bank(0);
+			Thermistors_Read_All_Banks();
 		}
 }
 

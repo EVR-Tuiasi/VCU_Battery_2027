@@ -12,9 +12,12 @@
 static Adc_ValueGroupType ADC0_Buf[4];  /* ADC_1, ADC_2, ADC_4, ADC_5 */
 static Adc_ValueGroupType ADC1_Buf[4];  /* ADC_3, ADC_6, ADC_7, ADC_8 */
 
+static volatile uint16_t Thermistor_ADC_Values[8 * THERMISTOR_BANKS];
+static volatile bool Thermistor_ADC_Errors[8 * THERMISTOR_BANKS];
+
 void Wait_Settle(void)
 {
-	int i = 5000;
+	volatile int i = 5000;
 	while (--i) {}
 }
 
@@ -64,7 +67,7 @@ Std_ReturnType Thermistors_Read_Group(Adc_GroupType Group, Adc_ValueGroupType * 
 /**
  * Reads the 2 ADC groups (ADC_0 and ADC_1 which we use)
  */
-Std_ReturnType Thermistors_Read_Groups(void)
+Std_ReturnType Thermistors_Read_ADC_Groups(void)
 {
 	if (Thermistors_Read_Group(AdcConf_AdcGroup_AdcGroup_0, ADC0_Buf) == E_NOT_OK)
 	{
@@ -90,10 +93,33 @@ Std_ReturnType Thermistors_Read_Bank(int Bank)
 	Thermistors_Bank_Activate(Bank);
 	Wait_Settle();
 
-	Std_ReturnType Return_Status = Thermistors_Read_Groups();
+	Std_ReturnType Return_Status = Thermistors_Read_ADC_Groups();
 
 	Thermistors_Bank_Deactivate(Bank);
 	Wait_Settle();
 
 	return Return_Status;
 }
+
+Std_ReturnType Thermistors_Read_All_Banks(void)
+{
+	for (int i = 0; i < THERMISTOR_BANKS; i++)
+	{
+		Std_ReturnType status = Thermistors_Read_Bank(i);
+
+		for (int j = 0; j < 4; j++)
+		{
+			Thermistor_ADC_Values[i * 8 + j] = status == E_OK ? ADC0_Buf[j] : 0;
+			Thermistor_ADC_Errors[i * 8 + j] = status != E_OK;
+		}
+		for (int j = 0; j < 4; j++)
+		{
+			Thermistor_ADC_Values[i * 8 + 4 + j] = status == E_OK ? ADC1_Buf[j] : 0;
+			Thermistor_ADC_Errors[i * 8 + 4 + j] = status != E_OK;
+		}
+	}
+
+	return E_OK;
+}
+
+
