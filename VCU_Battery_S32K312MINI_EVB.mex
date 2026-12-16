@@ -4276,16 +4276,36 @@
                                  <array name="GptChannelEcucPartitionRef"/>
                                  <array name="GptWakeupConfiguration"/>
                               </struct>
+                              <struct name="1">
+                                 <setting name="Name" value="GptChannelConfiguration_2"/>
+                                 <setting name="GptChannelId" value="1"/>
+                                 <setting name="GptHwIp" value="PIT"/>
+                                 <setting name="GptModuleRef" value="/Gpt/Gpt/GptChannelConfigSet/Pit_0/PitChannel_1"/>
+                                 <setting name="GptChannelMode" value="GPT_CH_MODE_ONESHOT"/>
+                                 <setting name="GptChannelClkSrcRef" value="/Gpt/Gpt/GptDriverConfiguration/GptClockReferencePoint_0"/>
+                                 <setting name="GptChannelTickValueMax" value="4294967295"/>
+                                 <setting name="GptEnableWakeup" value="false"/>
+                                 <array name="GptNotification">
+                                    <setting name="0" value="Wait_Timer_Timeout"/>
+                                 </array>
+                                 <array name="GptChannelEcucPartitionRef"/>
+                                 <array name="GptWakeupConfiguration"/>
+                              </struct>
                            </array>
                            <array name="GptPit">
                               <struct name="0">
                                  <setting name="Name" value="Pit_0"/>
                                  <setting name="GptPitModule" value="PIT_0"/>
-                                 <setting name="PitFreezeEnable" value="false"/>
+                                 <setting name="PitFreezeEnable" value="true"/>
                                  <array name="GptPitChannels">
                                     <struct name="0">
                                        <setting name="Name" value="PitChannel_0"/>
                                        <setting name="GptPitChannel" value="CH_0"/>
+                                       <setting name="ChainMode" value="false"/>
+                                    </struct>
+                                    <struct name="1">
+                                       <setting name="Name" value="PitChannel_1"/>
+                                       <setting name="GptPitChannel" value="CH_1"/>
                                        <setting name="ChainMode" value="false"/>
                                     </struct>
                                  </array>
@@ -4335,8 +4355,8 @@
                            <struct name="6">
                               <setting name="Name" value="GptHwConfiguration_6"/>
                               <setting name="GptIsrHwId" value="PIT_0_CH_1"/>
-                              <setting name="GptIsrEnable" value="false"/>
-                              <setting name="GptChannelIsUsed" value="false"/>
+                              <setting name="GptIsrEnable" value="true"/>
+                              <setting name="GptChannelIsUsed" value="true"/>
                            </struct>
                            <struct name="7">
                               <setting name="Name" value="GptHwConfiguration_7"/>
@@ -4577,7 +4597,7 @@
                                  </array>
                                  <setting name="SpiEbMaxLength" value="100"/>
                                  <setting name="SpiIbNBuffers" value="4"/>
-                                 <setting name="SpiTransferStart" value="LSB"/>
+                                 <setting name="SpiTransferStart" value="MSB"/>
                                  <setting name="SpiByteSwapTransfer" value="false"/>
                                  <array name="SpiChannelHalfDuplexDirection"/>
                                  <array name="SpiChannelEcucPartitionRef"/>

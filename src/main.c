@@ -28,12 +28,18 @@ extern "C" {
 /*==================================================================================================
 *                          LOCAL TYPEDEFS (STRUCTURES, UNIONS, ENUMS)
 ==================================================================================================*/
-
+typedef enum{
+	SLEEP,
+	TRANSCIEVER_WAKE_UP,
+	BMS_WAKE_UP
+}bmsState_t;
 /*==================================================================================================
 *                                       LOCAL MACROS
 ==================================================================================================*/
 #define BMS_SPI_CHANNEL 0U
 #define DATA_LENGHT 64U
+#define GPT_500US_TIMER 15000U
+#define WAIT_TIMER_CHANNEL 1U
 
 /*==================================================================================================
 *                                      LOCAL CONSTANTS
@@ -52,11 +58,15 @@ extern "C" {
 *                                      GLOBAL VARIABLES
 ==================================================================================================*/
 Spi_DataBufferType writeBuffer[DATA_LENGHT], readBuffer[DATA_LENGHT];
+volatile uint8_t wait_over = 0;
+bmsState_t currentBmsState = SLEEP;
 
 /*==================================================================================================
 *                                   LOCAL FUNCTION PROTOTYPES
 ==================================================================================================*/
-
+void Wait_Timer_Timeout(void){
+	wait_over = 1;
+}
 
 /*==================================================================================================
 *                                       LOCAL FUNCTIONS
@@ -87,6 +97,7 @@ int main(void)
 
 	CanMessaging_Init();
 	UartMessaging_Init();
+	Gpt_EnableNotification(WAIT_TIMER_CHANNEL);
 
 	//CanMessaging_Test();
 	//UartMessaging_Test();
@@ -94,15 +105,49 @@ int main(void)
 	Spi_SetupEB(BMS_SPI_CHANNEL, writeBuffer, readBuffer, DATA_LENGHT);
 
 	volatile Spi_SeqResultType res;
+	//RDCFGA
 	for(int i = 0; i < DATA_LENGHT; i++){
-		writeBuffer[i] = i;
+		writeBuffer[i] = 0xFF;
 	}
+	writeBuffer[0] = 0x00;
+	writeBuffer[1] = 0x02;
+	writeBuffer[2] = 0x2B;
+	writeBuffer[3] = 0x0A;
+
+	uint8_t triedToWake = 0;
 
 	while(1){
-		Spi_SyncTransmit(0U);
-		do{
-			res =  Spi_GetSequenceResult(0U);
-		}while(SPI_SEQ_PENDING == res);
+		if(currentBmsState == SLEEP){
+			if(triedToWake == 0){
+				Spi_SyncTransmit(0U);
+				Gpt_StartTimer(WAIT_TIMER_CHANNEL, GPT_500US_TIMER);
+				triedToWake = 1;
+			}
+			if(wait_over == 1){
+				wait_over = 0;
+				triedToWake = 0;
+				currentBmsState = TRANSCIEVER_WAKE_UP;
+			}
+		}
+		else{
+			if(currentBmsState == TRANSCIEVER_WAKE_UP){
+				if(triedToWake == 0){
+					Spi_SyncTransmit(0U);
+					Gpt_StartTimer(WAIT_TIMER_CHANNEL, GPT_500US_TIMER);
+					triedToWake = 1;
+				}
+				if(wait_over == 1){
+					wait_over = 0;
+					currentBmsState = BMS_WAKE_UP;
+				}
+			}
+			else{
+				Spi_SyncTransmit(0U);
+				do{
+					res =  Spi_GetSequenceResult(0U);
+				}while(SPI_SEQ_PENDING == res);
+			}
+		}
 	}
 }
 
